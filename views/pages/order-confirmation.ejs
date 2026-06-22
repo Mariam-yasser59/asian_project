@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container prose-page">
+  <div class="prose-card">
+    <span class="eyebrow">Order complete</span>
+    <h1>Order placed successfully</h1>
+    <p>Your order has been saved successfully.</p>
+    <p><strong>Order ID:</strong> <%= order.order_code %></p>
+    <p><strong>Payment status:</strong> <%= order.payment_status %></p>
+    <p><strong>Order status:</strong> <%= order.status %></p>
+    <div class="hero-actions">
+      <a href="/track-order?orderCode=<%= order.order_code %>" class="btn">Track This Order</a>
+      <a href="/shop" class="btn btn-outline">Continue Shopping</a>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

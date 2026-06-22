@@ -1,0 +1,40 @@
+<article class="product-card">
+  <div class="product-media">
+    <img src="<%= product.image_url || '/images/hero-home.jpg' %>" alt="<%= product.name %>">
+    <div class="product-badges">
+      <% if (product.is_new_arrival) { %><span class="badge soft-pink">New Arrival</span><% } %>
+      <% if (product.is_best_seller) { %><span class="badge soft-gold">Best Seller</span><% } %>
+      <% if (product.stock_status === 'Low Stock') { %><span class="badge soft-rose">Low Stock</span><% } %>
+      <% if (product.stock_status === 'Out of Stock') { %><span class="badge soft-rose">Out of Stock</span><% } %>
+    </div>
+  </div>
+  <div class="product-content">
+    <p class="product-category"><%= product.category_name || 'Beauty' %><% if (product.subcategory) { %> · <%= product.subcategory %><% } %></p>
+    <h3><a href="/product/<%= product.id %>"><%= product.name %></a></h3>
+    <p class="product-description"><%= product.description || 'Real inventory item from Asian Beauty House.' %></p>
+    <div class="product-meta">
+      <strong>
+        <% if (product.price_text) { %>
+          EGP <%= product.price_text %>
+        <% } else { %>
+          Price on request
+        <% } %>
+      </strong>
+      <span><%= product.stock_status || 'In Stock' %></span>
+    </div>
+    <div class="product-actions">
+      <a href="/product/<%= product.id %>" class="btn btn-outline">View Details</a>
+      <% if (product.price === null || product.stock_status === 'Out of Stock') { %>
+        <span class="btn disabled-btn"><%= product.price === null ? 'Price Pending' : 'Unavailable' %></span>
+      <% } else if (currentUser) { %>
+        <form action="/cart/add" method="POST">
+          <input type="hidden" name="product_id" value="<%= product.id %>">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="btn">Add to Cart</button>
+        </form>
+      <% } else { %>
+        <a href="/signin" class="btn">Sign In to Buy</a>
+      <% } %>
+    </div>
+  </div>
+</article>

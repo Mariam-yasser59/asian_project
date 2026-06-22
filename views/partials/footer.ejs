@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Asian Beauty House</h3>
+      <p>Elegant Asian skincare and beauty essentials curated for luminous routines, soft rituals, and confident everyday glow.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="/shop">Shop All</a>
+      <a href="/new-arrivals">New Arrivals</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact Us</a>
+    </div>
+    <div>
+      <h4>Policies</h4>
+      <a href="/exchange-policy">Exchange / Refund</a>
+      <a href="/track-order">Track Order</a>
+      <a href="/signin">Sign In</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Email: <a href="mailto:<%= siteContent.brand.email %>"><%= siteContent.brand.email %></a></p>
+      <p>Phone: <a href="tel:<%= siteContent.brand.phone.replace(/\s+/g, '') %>"><%= siteContent.brand.phone %></a></p>
+      <p>Instagram: <a href="<%= siteContent.brand.instagram.url %>" target="_blank" rel="noopener noreferrer"><%= siteContent.brand.instagram.label %></a></p>
+      <p>Facebook: <a href="<%= siteContent.brand.facebook.url %>" target="_blank" rel="noopener noreferrer"><%= siteContent.brand.facebook.label %></a></p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2026 Asian Beauty House. All rights reserved.</p>
+  </div>
+</footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container page-shell">
+  <section class="page-banner">
+    <span class="eyebrow">Search</span>
+    <h1>Results for "<%= query %>"</h1>
+    <p><%= products.length %> products matched your search.</p>
+  </section>
+  <div class="product-grid">
+    <% if (!products.length) { %>
+      <div class="card-surface"><p>No products matched your search.</p></div>
+    <% } %>
+    <% products.forEach((product) => { %>
+      <%- include('../partials/product-card', { product, currentUser }) %>
+    <% }) %>
+  </div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="auth-page">
+  <section class="auth-card">
+    <span class="eyebrow">Create your account</span>
+    <h1>Sign Up</h1>
+    <form action="/signup" method="POST" class="styled-form">
+      <label>Full Name<input type="text" name="full_name" required></label>
+      <label>Email Address<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button type="submit" class="btn">Create Account</button>
+    </form>
+    <p>Already have an account? <a href="/signin">Sign in here</a>.</p>
+  </section>
+</main>
+<%- include('../partials/footer') %>

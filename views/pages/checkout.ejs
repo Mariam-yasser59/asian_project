@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container page-shell">
+  <section class="page-banner">
+    <span class="eyebrow">Secure checkout</span>
+    <h1>Checkout</h1>
+    <p>Complete your shipping details and choose Visa with Stripe or Cash on Delivery.</p>
+  </section>
+  <section class="checkout-layout">
+    <form action="/checkout" method="POST" class="styled-form card-surface">
+      <h3>Shipping Information</h3>
+      <label>Full Name<input type="text" name="full_name" value="<%= currentUser ? currentUser.full_name : '' %>" required></label>
+      <label>Email<input type="email" name="email" value="<%= currentUser ? currentUser.email : '' %>" required></label>
+      <label>Phone<input type="text" name="phone" required></label>
+      <label>Address<input type="text" name="address" required></label>
+      <label>City<input type="text" name="city" required></label>
+      <label>Country<input type="text" name="country" required></label>
+      <label>Payment Method
+        <select name="payment_method">
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="Visa (Stripe)" <%= !stripeEnabled ? 'disabled' : '' %>>Visa (Stripe)</option>
+        </select>
+      </label>
+      <div class="payment-ui">
+        <% if (stripeEnabled) { %>
+          <p>Visa payments are processed through Stripe Checkout using your live Stripe keys from the environment.</p>
+        <% } else { %>
+          <p>Stripe is not configured yet, so only Cash on Delivery is available until the Stripe keys are added.</p>
+        <% } %>
+      </div>
+      <button type="submit" class="btn">Place Order</button>
+    </form>
+    <aside class="card-surface">
+      <h3>Order Summary</h3>
+      <% items.forEach((item) => { %>
+        <p><span><%= item.name %> x <%= item.quantity %></span><strong>EGP <%= (Number(item.price || 0) * item.quantity).toFixed(2) %></strong></p>
+      <% }) %>
+      <p class="summary-total"><span>Total</span><strong>EGP <%= subtotal.toFixed(2) %></strong></p>
+    </aside>
+  </section>
+</main>
+<%- include('../partials/footer') %>

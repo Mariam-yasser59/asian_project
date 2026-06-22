@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container page-shell">
+  <section class="page-banner">
+    <span class="eyebrow">Luxury skincare edit</span>
+    <h1><%= pageHeading %></h1>
+    <p>Browse your real catalog of cleansers, toners, serums, creams, eye care, sunscreens, makeup, body care, and masks.</p>
+  </section>
+  <section class="shop-layout">
+    <aside class="filter-panel">
+      <h3>Filter by category</h3>
+      <a href="/shop" class="<%= !selectedCategory ? 'active-filter' : '' %>">All Categories</a>
+      <% categories.forEach((category) => { %>
+        <a href="/shop?category=<%= category.id %>" class="<%= String(selectedCategory) === String(category.id) ? 'active-filter' : '' %>"><%= category.name %></a>
+      <% }) %>
+    </aside>
+    <div class="product-grid">
+      <% if (!products.length) { %>
+        <div class="card-surface"><p>No products matched this category yet.</p></div>
+      <% } %>
+      <% products.forEach((product) => { %>
+        <%- include('../partials/product-card', { product, currentUser }) %>
+      <% }) %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

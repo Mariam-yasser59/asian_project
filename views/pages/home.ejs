@@ -1,0 +1,67 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Flower-soft skincare luxury</span>
+        <h1>Asian Beauty House</h1>
+        <p>Discover a charming beauty destination where your real inventory is organized into an elegant shopping experience for cleansers, toners, serums, creams, sunscreen, masks, makeup, and more.</p>
+        <div class="hero-actions">
+          <a href="/shop" class="btn">Shop the Collection</a>
+          <a href="/new-arrivals" class="btn btn-outline">Explore New Arrivals</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image-shell">
+          <img class="hero-brand-image" src="<%= siteContent.home.heroImage %>" alt="Asian Beauty House brand artwork">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <span class="eyebrow">Featured categories</span>
+      <h2>Shop by ritual</h2>
+    </div>
+    <div class="category-grid">
+      <% categories.forEach((category) => { %>
+        <a href="/shop?category=<%= category.id %>" class="category-card">
+          <span class="category-icon">*</span>
+          <h3><%= category.name %></h3>
+          <p>Organized from your actual inventory with editable admin categorization.</p>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section blush-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Best sellers</span>
+        <h2>Customer favorites</h2>
+      </div>
+      <div class="product-grid">
+        <% featuredProducts.forEach((product) => { %>
+          <%- include('../partials/product-card', { product, currentUser }) %>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <span class="eyebrow">Latest catalog</span>
+      <h2>Recently listed items</h2>
+    </div>
+    <div class="product-grid">
+      <% newArrivals.forEach((product) => { %>
+        <%- include('../partials/product-card', { product, currentUser }) %>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

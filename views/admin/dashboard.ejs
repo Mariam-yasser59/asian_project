@@ -1,0 +1,224 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container page-shell">
+  <section class="page-banner">
+    <span class="eyebrow">Role-based control center</span>
+    <h1>Admin Dashboard</h1>
+    <p>Signed in as <strong><%= currentAdmin.role %></strong>. Manage products, imports, orders, analytics, stock, pricing, and expiry data.</p>
+    <div class="hero-actions">
+      <a href="/admin/orders" class="btn">Open Orders List</a>
+    </div>
+  </section>
+
+  <section class="analytics-grid">
+    <div class="card-surface stats-card"><h3>Total Orders</h3><strong><%= analytics.totals.total_orders || 0 %></strong></div>
+    <div class="card-surface stats-card"><h3>Total Revenue</h3><strong>EGP <%= Number(analytics.totals.total_revenue || 0).toFixed(2) %></strong></div>
+    <div class="card-surface stats-card"><h3>Total Products</h3><strong><%= analytics.totals.total_products || 0 %></strong></div>
+    <div class="card-surface stats-card"><h3>Low Stock Products</h3><strong><%= analytics.totals.low_stock_products || 0 %></strong></div>
+  </section>
+
+  <section class="chart-grid">
+    <div class="card-surface">
+      <h2>Orders Per Day</h2>
+      <canvas id="ordersChart"></canvas>
+    </div>
+    <div class="card-surface">
+      <h2>Revenue Per Day</h2>
+      <canvas id="revenueChart"></canvas>
+    </div>
+  </section>
+
+  <section class="admin-layout">
+    <div class="card-surface">
+      <h2>Add New Product</h2>
+      <form action="/admin/products" method="POST" enctype="multipart/form-data" class="styled-form admin-form-grid">
+        <label>Product Name<input type="text" name="name" required></label>
+        <label>Category
+          <select name="category_id">
+            <option value="">Select category</option>
+            <% categories.forEach((category) => { %>
+              <option value="<%= category.id %>"><%= category.name %></option>
+            <% }) %>
+          </select>
+        </label>
+        <label>Subcategory<input type="text" name="subcategory"></label>
+        <label>Price<input type="text" name="price_text" placeholder="e.g. 850 or 1200/1150"></label>
+        <label>Quantity<input type="text" name="quantity_text" placeholder="e.g. 2 or partial"></label>
+        <label>Expiry<input type="text" name="expiry_text" placeholder="e.g. 2027 or 08/2026"></label>
+        <label>
+          Image URL (optional web link only)
+          <input type="text" name="image_url" placeholder="Paste image link only if the image is already online">
+        </label>
+        <label>
+          Upload from device
+          <input type="file" name="product_image" accept="image/*">
+          <small class="field-help">Choose an image file from your computer or phone. If you upload a file, you do not need to add an image URL.</small>
+        </label>
+        <label class="full-span">Description<textarea name="description" rows="4"></textarea></label>
+        <label class="checkbox-row"><input type="checkbox" name="is_new_arrival" value="1"> Mark as New Arrival</label>
+        <label class="checkbox-row"><input type="checkbox" name="is_best_seller" value="1"> Mark as Best Seller</label>
+        <button type="submit" class="btn">Add Product</button>
+      </form>
+    </div>
+
+    <div class="card-surface">
+      <h2>Import Inventory (.xlsx / .csv)</h2>
+      <form action="/admin/import" method="POST" enctype="multipart/form-data" class="styled-form">
+        <label>Inventory File<input type="file" name="inventory_file" accept=".xlsx,.csv" required></label>
+        <p>The importer reads columns: <code>name | price | quantity | expiry | category</code>. Existing products are updated by exact name match.</p>
+        <button type="submit" class="btn">Import Inventory File</button>
+      </form>
+    </div>
+
+    <div class="card-surface">
+      <h2>Top Selling Products</h2>
+      <% if (analytics.topSellingProducts.length) { %>
+        <% analytics.topSellingProducts.forEach((product) => { %>
+          <p><span><%= product.name %></span><strong><%= product.units_sold %> sold</strong></p>
+        <% }) %>
+      <% } else { %>
+        <p>No sales data yet.</p>
+      <% } %>
+    </div>
+
+    <div class="card-surface">
+      <h2>Recent Orders</h2>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th>Method</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% recentOrders.forEach((order) => { %>
+              <tr>
+                <td><%= order.order_code %></td>
+                <td><%= order.full_name %></td>
+                <td>EGP <%= Number(order.total_amount).toFixed(2) %></td>
+                <td><%= order.status %></td>
+                <td><%= order.payment_status %></td>
+                <td><%= order.payment_method %></td>
+                <td>
+                  <form action="/admin/orders/<%= order.id %>/status" method="POST" class="styled-form compact-form">
+                    <select name="status">
+                      <option value="Pending" <%= order.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                      <option value="Confirmed" <%= order.status === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+                      <option value="Shipped" <%= order.status === 'Shipped' ? 'selected' : '' %>>Shipped</option>
+                      <option value="Delivered" <%= order.status === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+                      <option value="Cancelled" <%= order.status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                    </select>
+                    <input type="text" name="note" placeholder="Optional tracking note">
+                    <button type="submit" class="btn btn-outline">Save</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card-surface">
+      <h2>Inventory Table</h2>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Expiry</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% products.forEach((product) => { %>
+              <tr>
+                <td><%= product.id %></td>
+                <td><%= product.name %></td>
+                <td><%= product.category_name || '-' %><% if (product.subcategory) { %><br><small><%= product.subcategory %></small><% } %></td>
+                <td><%= product.price_text || '-' %></td>
+                <td><%= product.quantity_text || '-' %></td>
+                <td><%= product.expiry_text || '-' %></td>
+                <td><%= product.stock_status %></td>
+                <td>
+                  <details>
+                    <summary>Edit</summary>
+                    <form action="/admin/products/<%= product.id %>" method="POST" enctype="multipart/form-data" class="styled-form compact-form">
+                      <input type="text" name="name" value="<%= product.name %>" required>
+                      <select name="category_id">
+                        <option value="">Select category</option>
+                        <% categories.forEach((category) => { %>
+                          <option value="<%= category.id %>" <%= String(product.category_id) === String(category.id) ? 'selected' : '' %>><%= category.name %></option>
+                        <% }) %>
+                      </select>
+                      <input type="text" name="subcategory" value="<%= product.subcategory || '' %>" placeholder="Subcategory">
+                      <input type="text" name="price_text" value="<%= product.price_text || '' %>" placeholder="Price">
+                      <input type="text" name="quantity_text" value="<%= product.quantity_text || '' %>" placeholder="Quantity">
+                      <input type="text" name="expiry_text" value="<%= product.expiry_text || '' %>" placeholder="Expiry">
+                      <label>
+                        Image URL (optional web link only)
+                        <input type="text" name="image_url" value="<%= product.image_url || '' %>" placeholder="Paste image link only if the image is already online">
+                      </label>
+                      <label>
+                        Upload from device
+                        <input type="file" name="product_image" accept="image/*">
+                        <small class="field-help">Choose a new image from the device. Uploaded image will replace the current one.</small>
+                      </label>
+                      <textarea name="description" rows="3"><%= product.description || '' %></textarea>
+                      <label class="checkbox-row"><input type="checkbox" name="is_new_arrival" value="1" <%= product.is_new_arrival ? 'checked' : '' %>> New Arrival</label>
+                      <label class="checkbox-row"><input type="checkbox" name="is_best_seller" value="1" <%= product.is_best_seller ? 'checked' : '' %>> Best Seller</label>
+                      <button type="submit" class="btn btn-outline">Save</button>
+                    </form>
+                    <form action="/admin/products/<%= product.id %>/delete" method="POST">
+                      <button type="submit" class="btn danger">Delete</button>
+                    </form>
+                  </details>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ordersLabels = <%- JSON.stringify((analytics.ordersPerDay || []).map((row) => row.day)) %>;
+  const ordersData = <%- JSON.stringify((analytics.ordersPerDay || []).map((row) => row.total_orders)) %>;
+  const revenueLabels = <%- JSON.stringify((analytics.revenuePerDay || []).map((row) => row.day)) %>;
+  const revenueData = <%- JSON.stringify((analytics.revenuePerDay || []).map((row) => Number(row.total_revenue))) %>;
+
+  if (document.getElementById('ordersChart')) {
+    new Chart(document.getElementById('ordersChart'), {
+      type: 'line',
+      data: {
+        labels: ordersLabels,
+        datasets: [{ label: 'Orders', data: ordersData, borderColor: '#b65676', backgroundColor: 'rgba(182,86,118,0.18)', fill: true, tension: 0.35 }]
+      }
+    });
+  }
+
+  if (document.getElementById('revenueChart')) {
+    new Chart(document.getElementById('revenueChart'), {
+      type: 'bar',
+      data: {
+        labels: revenueLabels,
+        datasets: [{ label: 'Revenue', data: revenueData, backgroundColor: 'rgba(199,163,106,0.65)', borderColor: '#c7a36a', borderWidth: 1 }]
+      }
+    });
+  }
+</script>
+<%- include('../partials/footer') %>

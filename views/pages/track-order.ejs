@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container page-shell">
+  <section class="page-banner">
+    <span class="eyebrow">Track your parcel</span>
+    <h1>Track Order</h1>
+    <p>Enter your order ID to view order status, payment status, date, and ordered items.</p>
+  </section>
+  <form action="/track-order" method="GET" class="track-form card-surface">
+    <label>Order ID
+      <input type="text" name="orderCode" value="<%= orderCode %>" placeholder="Enter your order ID">
+    </label>
+    <button type="submit" class="btn">Track Now</button>
+  </form>
+  <% if (tracking) { %>
+    <section class="tracking-list">
+      <article class="card-surface tracking-card">
+        <h3><%= tracking.order_code %></h3>
+        <p>Order status: <strong><%= tracking.status %></strong></p>
+        <p>Payment status: <strong><%= tracking.payment_status %></strong></p>
+        <p>Date: <strong><%= new Date(tracking.created_at).toLocaleString() %></strong></p>
+      </article>
+      <article class="card-surface tracking-card">
+        <h3>Items</h3>
+        <% tracking.items.forEach((item) => { %>
+          <p><span><%= item.name %> x <%= item.quantity %></span><strong>EGP <%= item.item_price %></strong></p>
+        <% }) %>
+      </article>
+      <article class="card-surface tracking-card">
+        <h3>Tracking Updates</h3>
+        <% tracking.events.forEach((event) => { %>
+          <p><strong><%= event.status %></strong> - <%= event.note || 'No note provided.' %></p>
+          <small><%= new Date(event.updated_at).toLocaleString() %></small>
+        <% }) %>
+      </article>
+    </section>
+  <% } else if (orderCode) { %>
+    <div class="card-surface"><p>No tracking details found for that order ID yet.</p></div>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>

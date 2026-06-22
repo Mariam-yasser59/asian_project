@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container page-shell">
+  <section class="page-banner">
+    <span class="eyebrow">Your beauty bag</span>
+    <h1>Cart</h1>
+  </section>
+  <section class="cart-layout">
+    <div class="card-surface">
+      <% if (!items.length) { %>
+        <p>Your cart is currently empty.</p>
+      <% } %>
+      <% items.forEach((item) => { %>
+        <div class="cart-item">
+          <img src="<%= item.image_url || '/images/hero-home.jpg' %>" alt="<%= item.name %>">
+          <div>
+            <h3><%= item.name %></h3>
+            <p><%= item.price_text ? `EGP ${item.price_text}` : 'Price pending' %></p>
+            <p><%= item.stock_status %></p>
+          </div>
+          <form action="/cart/<%= item.id %>/update" method="POST">
+            <input type="number" name="quantity" min="1" value="<%= item.quantity %>">
+            <button type="submit" class="btn btn-outline">Update</button>
+          </form>
+          <form action="/cart/<%= item.id %>/delete" method="POST">
+            <button type="submit" class="btn danger">Remove</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+    <aside class="order-summary">
+      <div class="card-surface">
+        <h3>Order Summary</h3>
+        <p><span>Subtotal</span><strong>EGP <%= subtotal.toFixed(2) %></strong></p>
+        <p><span>Shipping</span><strong>Calculated at checkout</strong></p>
+        <a href="/checkout" class="btn full-width">Proceed to Checkout</a>
+      </div>
+    </aside>
+  </section>
+</main>
+<%- include('../partials/footer') %>

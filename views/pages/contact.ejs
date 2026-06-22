@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container page-shell">
+  <section class="page-banner">
+    <span class="eyebrow">We would love to hear from you</span>
+    <h1>Contact Us</h1>
+    <p>Questions, product requests, wholesale interest, or skincare guidance are always welcome.</p>
+  </section>
+  <section class="contact-grid">
+    <form class="styled-form card-surface">
+      <label>Full Name<input type="text" placeholder="Your name"></label>
+      <label>Email Address<input type="email" placeholder="you@example.com"></label>
+      <label>Message<textarea rows="6" placeholder="How can we help you?"></textarea></label>
+      <button type="button" class="btn">Send Message</button>
+    </form>
+    <div class="card-surface contact-info">
+      <h3>Asian Beauty House</h3>
+      <p>We curate soft, elegant beauty essentials with premium presentation and thoughtful customer care.</p>
+      <p><strong>Email:</strong> <a href="mailto:<%= siteContent.brand.email %>"><%= siteContent.brand.email %></a></p>
+      <p><strong>Phone:</strong> <a href="tel:<%= siteContent.brand.phone.replace(/\s+/g, '') %>"><%= siteContent.brand.phone %></a></p>
+      <p><strong>Instagram:</strong> <a href="<%= siteContent.brand.instagram.url %>" target="_blank" rel="noopener noreferrer"><%= siteContent.brand.instagram.label %></a></p>
+      <p><strong>TikTok:</strong> <%= siteContent.brand.tiktok.label %></p>
+      <p><strong>Facebook:</strong> <a href="<%= siteContent.brand.facebook.url %>" target="_blank" rel="noopener noreferrer"><%= siteContent.brand.facebook.label %></a></p>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

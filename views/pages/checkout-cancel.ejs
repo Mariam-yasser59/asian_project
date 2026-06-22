@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container prose-page">
+  <div class="prose-card">
+    <span class="eyebrow">Payment cancelled</span>
+    <h1>Stripe payment was cancelled</h1>
+    <p>Your order has not been paid yet. You can return to checkout and try again, or switch to Cash on Delivery.</p>
+    <% if (order) { %><p><strong>Order ID:</strong> <%= order.order_code %></p><% } %>
+    <div class="hero-actions">
+      <a href="/checkout" class="btn">Return to Checkout</a>
+      <a href="/track-order<%= order ? `?orderCode=${order.order_code}` : '' %>" class="btn btn-outline">Track Order</a>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

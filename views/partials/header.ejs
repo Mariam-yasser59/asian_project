@@ -1,0 +1,45 @@
+<header class="site-header">
+  <div class="topbar">
+    <p>Curated Asian skincare, beauty rituals, and premium glow essentials.</p>
+  </div>
+  <nav class="navbar container">
+    <a href="/" class="brand-mark">
+      <span class="brand-flower">*</span>
+      <div>
+        <strong>Asian Beauty House</strong>
+        <small>Premium Skincare & Beauty</small>
+      </div>
+    </a>
+    <button class="mobile-toggle" data-mobile-toggle="#navLinks">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="/shop">Shop All</a>
+      <a href="/new-arrivals">New Arrivals</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact Us</a>
+      <a href="/exchange-policy">Exchange / Refund</a>
+      <a href="/track-order">Track Order</a>
+      <a href="/cart">Cart</a>
+      <% if (currentAdmin) { %>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/orders">Orders</a>
+      <% } %>
+      <% if (currentUser || currentAdmin) { %>
+        <a href="/logout">Logout</a>
+      <% } else { %>
+        <a href="/signin">Sign In</a>
+      <% } %>
+    </div>
+    <form action="/search" class="search-form">
+      <input type="text" name="q" placeholder="Search products..." />
+      <button type="submit">Search</button>
+    </form>
+  </nav>
+</header>
+
+<% if (message || error) { %>
+  <div class="container flash-wrap">
+    <% if (message) { %><div class="flash success"><%= message %></div><% } %>
+    <% if (error) { %><div class="flash error"><%= error %></div><% } %>
+  </div>
+<% } %>

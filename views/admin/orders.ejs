@@ -1,0 +1,102 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container page-shell">
+  <section class="page-banner">
+    <span class="eyebrow">Admin only</span>
+    <h1>All Orders</h1>
+    <p>Review every order in one place, track progress, and manage confirmed, shipped, delivered, or cancelled orders.</p>
+  </section>
+
+  <section class="analytics-grid">
+    <div class="card-surface stats-card"><h3>Total Orders</h3><strong><%= analytics.totals.total_orders || 0 %></strong></div>
+    <div class="card-surface stats-card"><h3>Total Revenue</h3><strong>EGP <%= Number(analytics.totals.total_revenue || 0).toFixed(2) %></strong></div>
+    <div class="card-surface stats-card"><h3>Total Products</h3><strong><%= analytics.totals.total_products || 0 %></strong></div>
+    <div class="card-surface stats-card"><h3>Low Stock Products</h3><strong><%= analytics.totals.low_stock_products || 0 %></strong></div>
+  </section>
+
+  <section class="card-surface">
+    <h2>Filter Orders</h2>
+    <form action="/admin/orders" method="GET" class="styled-form admin-form-grid">
+      <label>Status
+        <select name="status">
+          <option value="">All statuses</option>
+          <option value="Pending" <%= selectedStatus === 'Pending' ? 'selected' : '' %>>Pending</option>
+          <option value="Confirmed" <%= selectedStatus === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+          <option value="Shipped" <%= selectedStatus === 'Shipped' ? 'selected' : '' %>>Shipped</option>
+          <option value="Delivered" <%= selectedStatus === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+          <option value="Cancelled" <%= selectedStatus === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+        </select>
+      </label>
+      <label>Payment Status
+        <select name="paymentStatus">
+          <option value="">All payment states</option>
+          <option value="Pending" <%= selectedPaymentStatus === 'Pending' ? 'selected' : '' %>>Pending</option>
+          <option value="Paid" <%= selectedPaymentStatus === 'Paid' ? 'selected' : '' %>>Paid</option>
+          <option value="Failed" <%= selectedPaymentStatus === 'Failed' ? 'selected' : '' %>>Failed</option>
+          <option value="Cancelled" <%= selectedPaymentStatus === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+        </select>
+      </label>
+      <div class="hero-actions">
+        <button type="submit" class="btn">Apply Filters</button>
+        <a href="/admin/orders" class="btn btn-outline">Reset</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="card-surface">
+    <h2>Orders List</h2>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Contact</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Method</th>
+            <th>Date</th>
+            <th>Update</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!orders.length) { %>
+            <tr>
+              <td colspan="9">No orders match the selected filters.</td>
+            </tr>
+          <% } %>
+          <% orders.forEach((order) => { %>
+            <tr>
+              <td><%= order.order_code %></td>
+              <td><%= order.full_name %></td>
+              <td>
+                <div><%= order.email %></div>
+                <div><%= order.phone %></div>
+              </td>
+              <td>EGP <%= Number(order.total_amount).toFixed(2) %></td>
+              <td><%= order.status %></td>
+              <td><%= order.payment_status %></td>
+              <td><%= order.payment_method %></td>
+              <td><%= new Date(order.created_at).toLocaleString() %></td>
+              <td>
+                <form action="/admin/orders/<%= order.id %>/status" method="POST" class="styled-form compact-form">
+                  <select name="status">
+                    <option value="Pending" <%= order.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                    <option value="Confirmed" <%= order.status === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+                    <option value="Shipped" <%= order.status === 'Shipped' ? 'selected' : '' %>>Shipped</option>
+                    <option value="Delivered" <%= order.status === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+                    <option value="Cancelled" <%= order.status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                  </select>
+                  <input type="text" name="note" placeholder="Add tracking or cancellation note">
+                  <button type="submit" class="btn btn-outline">Save</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>

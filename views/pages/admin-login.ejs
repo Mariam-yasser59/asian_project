@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="auth-page">
+  <section class="auth-card">
+    <span class="eyebrow">Root access</span>
+    <h1>Admin Login</h1>
+    <form action="/admin/login" method="POST" class="styled-form">
+      <label>Email Address<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button type="submit" class="btn">Open Dashboard</button>
+    </form>
+  </section>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<main class="container product-detail-page">
+  <section class="product-detail-grid">
+    <div class="detail-image-wrap">
+      <img src="<%= product.image_url || '/images/hero-home.jpg' %>" alt="<%= product.name %>">
+    </div>
+    <div class="detail-copy">
+      <p class="product-category"><%= product.category_name || 'Beauty' %><% if (product.subcategory) { %> · <%= product.subcategory %><% } %></p>
+      <h1><%= product.name %></h1>
+      <div class="inline-badges">
+        <% if (product.is_new_arrival) { %><span class="badge soft-pink">New Arrival</span><% } %>
+        <% if (product.is_best_seller) { %><span class="badge soft-gold">Best Seller</span><% } %>
+        <% if (product.stock_status === 'Low Stock') { %><span class="badge soft-rose">Low Stock</span><% } %>
+        <% if (product.stock_status === 'Out of Stock') { %><span class="badge soft-rose">Out of Stock</span><% } %>
+      </div>
+      <p class="detail-price">
+        <% if (product.price_text) { %>
+          EGP <%= product.price_text %>
+        <% } else { %>
+          Price on request
+        <% } %>
+      </p>
+      <p class="detail-description"><%= product.description || 'This item is part of the real Asian Beauty House inventory. Quantity and expiry are managed in the admin dashboard only.' %></p>
+      <ul class="detail-list">
+        <li>Stock status: <strong><%= product.stock_status || 'In Stock' %></strong></li>
+        <li>Category: <strong><%= product.category_name || 'Beauty' %></strong></li>
+        <% if (product.subcategory) { %><li>Subcategory: <strong><%= product.subcategory %></strong></li><% } %>
+      </ul>
+      <% if (product.price === null || product.stock_status === 'Out of Stock') { %>
+        <p class="detail-description">This product cannot be purchased until the admin updates its price or availability.</p>
+      <% } else if (currentUser) { %>
+        <form action="/cart/add" method="POST" class="detail-cart-form">
+          <input type="hidden" name="product_id" value="<%= product.id %>">
+          <input type="number" name="quantity" min="1" value="1">
+          <button type="submit" class="btn">Add to Cart</button>
+        </form>
+      <% } else { %>
+        <a href="/signin" class="btn">Sign In to Purchase</a>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
